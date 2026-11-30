@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace EDD_ListaEnlazada_MelaniLizbethJuarezPacheco
@@ -8,7 +7,7 @@ namespace EDD_ListaEnlazada_MelaniLizbethJuarezPacheco
     {
         //campos
         private int dato;
-        private Nodo siguiente;
+        private Nodo? siguiente; //puede ser nulo 
 
         //metodos
         public Nodo(int dato)
@@ -23,7 +22,7 @@ namespace EDD_ListaEnlazada_MelaniLizbethJuarezPacheco
             get{  return this.dato; }
             set{ this.dato = value; }
         }
-        public Nodo Siguiente
+        public Nodo? Siguiente
         {
             get{ return this.siguiente; }
             set{ this.siguiente = value; }
