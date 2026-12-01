@@ -147,8 +147,52 @@ namespace EDD_ListaEnlazada_MelaniLizbethJuarezPacheco
                 mostrados++;
             }
             if (actual != null)
-                texto.Append("...(" + (_cantidad - mostrados) + " más)");
+                texto.Append("...(" + (_cantidad - mostrados) + " mas)");
             return texto.ToString();
+        }
+        //7. Es par
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+        //8. Es primo
+        public bool EsPrimo(int numero)
+        {
+            if (numero<2)
+                return false;
+            int limite=(int)Math.Sqrt(numero);
+            for (int i = 2; i<= limite; i++)
+            {
+                if(numero % i==0) 
+                return false;
+            }
+            return true;
+        }
+        //9.obtener pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            while (actual != null)
+            {   
+                if(EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+        //10.obtener primos
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos =new MiListaEnlazada();
+            Nodo? actual=_inicio;
+            while (actual != null)
+            { 
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return primos;
         }
     }
 }
