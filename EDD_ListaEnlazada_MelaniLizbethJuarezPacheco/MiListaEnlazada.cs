@@ -194,5 +194,50 @@ namespace EDD_ListaEnlazada_MelaniLizbethJuarezPacheco
             }
             return primos;
         }
+        //11. busqueda secuencial
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+                actual= actual.Siguiente;
+                posicion++; 
+            }
+            return -1;
+        }
+        //12.busqueda secuencial mejorada
+        public int BusquedaSecuecialMejorada(int valor, out int comparaciones)
+        {
+            comparaciones = 0;
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                    return posicion;
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+        //13.buscar todos
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones=new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while(actual != null)
+            {
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return posiciones;
+        }
     }
 }
